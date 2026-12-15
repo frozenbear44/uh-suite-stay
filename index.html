@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYUNGINJAE · UH Suite The Gangnam Friendly Wellness Concierge</title>
+  <meta name="description" content="30-second elevator ride down to 2F & 3F of Eltree Tower. Calm, friendly Korean wellness packages for UH Suite guests: no-needle options, Mom & senior gentle care, post-flight de-bloat herbal care, and 15-min family gifts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #F7F4EF;
+      --paper: #FCFBF8;
+      --sand: #EAE2D6;
+      --ink: #1E1C19;
+      --sub: #3E3A34;
+      --muted: #625C54;
+      --forest: #24332C;
+      --forest-deep: #18231E;
+      --gold: #A88B59;
+      --gold-soft: #DFCFAF;
+      --line: rgba(30, 28, 25, 0.12);
+      --gold-line: rgba(168, 139, 89, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+      font-weight: 600;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Status Bar */
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sand);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .status-pill.open {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: var(--forest);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .status-pill.open .dot { background: #059669; }
+    .topbar-note { color: var(--muted); font-size: 12px; }
+
+    /* Sticky Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(247, 244, 239, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .lang-sw {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--sand);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .lang-sw button {
+      border: none;
+      background: transparent;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.16s;
+    }
+    .lang-sw button.active {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: 0.18s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover { background: var(--forest); border-color: var(--forest); }
+    .btn-forest { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .btn-forest:hover { background: var(--forest-deep); }
+    .btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .btn-gold:hover { background: #8F7445; border-color: #8F7445; }
+    .btn-outline { background: var(--paper); color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--forest); }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* Hero */
+    .hero { padding: 34px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.14;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+    .voucher-box {
+      background: var(--paper);
+      border: 1px solid rgba(168, 139, 89, 0.5);
+      border-left: 4px solid var(--gold);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .voucher-box strong { color: var(--forest); display: block; margin-bottom: 2px; }
+    .voucher-box p { color: var(--muted); font-size: 12.5px; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .badge.hi {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      font-weight: 500;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .photo-card {
+      background: var(--paper);
+      border: 1px solid var(--gold-line);
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(30, 28, 25, 0.06);
+    }
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 8px;
+    }
+    .photo-pair img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .photo-cap strong { color: var(--forest); }
+
+    /* Mood Finder */
+    .paper-sec {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 40px 0;
+    }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mood-btn {
+      text-align: left;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.16s;
+      font-family: inherit;
+    }
+    .mood-btn:hover { border-color: var(--gold); }
+    .mood-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    .mood-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .mood-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .mood-btn.active .mood-hint { color: rgba(234, 226, 214, 0.9); }
+
+    .needle-bar {
+      margin-top: 16px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .needle-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .npill {
+      padding: 8px 14px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .npill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      font-weight: 600;
+    }
+    .rec-box {
+      background: var(--paper);
+      border: 1px solid var(--gold-line);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-width: 340px;
+    }
+    .rec-title { font-family: 'Cormorant Garamond', 'Noto Serif KR', serif; font-size: 19px; font-weight: 600; }
+
+    /* Package Grid */
+    .pkg-sec { padding: 48px 0; }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .p-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .p-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 12px 26px rgba(168, 139, 89, 0.14);
+    }
+    .p-img-wrap {
+      position: relative;
+      height: 176px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--sand);
+    }
+    .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--forest);
+      color: var(--sand);
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .p-time {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(252, 251, 248, 0.95);
+      color: var(--ink);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+    .p-body { padding: 20px 22px 14px; }
+    .p-body h3 { font-size: 24px; line-height: 1.24; margin-bottom: 6px; }
+    .p-hook { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    .p-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .p-chip-green {
+      font-size: 11px;
+      padding: 3px 8px;
+      background: #ECFDF5;
+      color: var(--forest);
+      border: 1px solid #A7F3D0;
+      font-weight: 500;
+    }
+    .p-chip-gold {
+      font-size: 11px;
+      padding: 3px 8px;
+      background: #FFFBEB;
+      color: #78350F;
+      border: 1px solid #FDE68A;
+      font-weight: 500;
+    }
+    .p-ideal {
+      font-size: 12.5px;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      margin-bottom: 12px;
+    }
+    .p-steps-box {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+    .p-steps-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+    .p-steps { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .p-steps li { display: flex; align-items: flex-start; gap: 8px; }
+    .step-num {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .p-foot { padding: 0 22px 20px; }
+    .p-actions { display: flex; gap: 8px; }
+    .p-actions .btn-pick { flex: 1.25; }
+    .p-actions .btn-more { flex: 1; }
+    .p-drawer {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--ivory);
+      border: 1px solid var(--gold-line);
+      border-left: 4px solid var(--gold);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .p-drawer.open { display: block; }
+    .p-note {
+      margin-top: 9px;
+      padding: 8px 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .p-links a, .p-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p-links a { color: var(--forest); text-decoration: underline; }
+    .p-links button { color: var(--gold); }
+
+    /* Videos */
+    .vid-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .vid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .v-card {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .v-top {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+    .v-views { background: var(--forest); color: var(--sand); padding: 2px 8px; font-weight: 600; }
+    .v-body { padding: 16px; }
+    .v-creator { font-family: monospace; font-size: 11px; color: var(--gold); margin-bottom: 6px; }
+    .v-body h3 { font-size: 19px; line-height: 1.3; margin-bottom: 7px; }
+    .v-body p { font-size: 12.5px; color: var(--muted); }
+    .v-frame { width: 100%; aspect-ratio: 9 / 13; background: #000; }
+    .v-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .v-foot {
+      padding: 12px 14px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Reassurance */
+    .reassure-sec { padding: 44px 0; }
+    .reassure-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .r-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+    .r-num { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; }
+    .r-card h3 { font-size: 18px; margin: 5px 0 7px; line-height: 1.3; }
+    .r-card p { font-size: 12.5px; color: var(--muted); }
+
+    /* Reserve + Channels */
+    .reserve-sec { padding: 0 0 56px; }
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .book-box {
+      background: var(--paper);
+      border: 1px solid var(--gold-line);
+      padding: 28px;
+    }
+    .chosen-bar {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: var(--ivory);
+      border-left: 4px solid var(--gold);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .span2 { grid-column: span 2; }
+    label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .checks { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+    .check-lbl { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink); cursor: pointer; margin: 0; }
+    .pass-card {
+      display: none;
+      margin-top: 18px;
+      background: var(--ivory);
+      border: 1px solid rgba(36, 51, 44, 0.3);
+      padding: 20px;
+    }
+    .pass-card.show { display: block; }
+    .pass-banner {
+      background: var(--forest);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .pass-code { font-family: 'Cormorant Garamond', serif; font-size: 30px; letter-spacing: 0.08em; line-height: 1.1; }
+    .pass-pre {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    .channel-panel {
+      background: var(--forest);
+      color: var(--sand);
+      padding: 24px;
+      border: 1px solid rgba(168, 139, 89, 0.35);
+    }
+    .channel-panel h3 { color: #fff; font-size: 24px; }
+    .ch-links { display: flex; flex-direction: column; gap: 9px; margin: 16px 0; }
+    .ch-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(168, 139, 89, 0.4);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .ch-link:hover { background: rgba(255, 255, 255, 0.16); }
+    .wechat-card {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--gold-line);
+      margin-bottom: 14px;
+    }
+    .wechat-card img { width: 92px; height: 92px; object-fit: contain; background: #fff; border: 1px solid var(--line); flex-shrink: 0; }
+    .sub-links {
+      margin-top: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer {
+      background: var(--forest-deep);
+      color: #D9D0C1;
+      padding: 28px 0;
+      font-size: 12.5px;
+      border-top: 1px solid var(--gold-line);
+    }
+    .viral-pill {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      background: var(--paper);
+      border: 1px solid var(--gold-line);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .viral-pill:hover { border-color: var(--forest); }
+    .featured-vid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      background: var(--ivory);
+      border: 2px solid var(--gold-line);
+      margin-bottom: 20px;
+    }
+    .featured-left {
+      background: var(--forest);
+      color: var(--sand);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .featured-right {
+      background: var(--paper);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      background: rgba(252, 251, 248, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--gold-line);
+      padding: 9px 14px;
+      gap: 8px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      body { padding-bottom: 66px; }
+      .hero-grid, .mood-grid, .pkg-grid, .vid-grid, .reassure-grid, .reserve-grid, .featured-vid {
+        grid-template-columns: 1fr;
+      }
+      .fgrid { grid-template-columns: 1fr; }
+      .span2 { grid-column: auto; }
+      .rec-box { min-width: 0; width: 100%; }
+      .p-actions { flex-direction: column; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="status-group">
+        <span class="status-pill" id="live-pill"><span class="dot"></span><span id="t-live">Open Now</span></span>
+        <span class="topbar-note" id="t-topbar">Same Building as UH Suite The Gangnam (2F &amp; 3F) · Korean Gov. Registered International Clinic</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-en">HYUNGINJAE</span>
+        <span class="brand-sub">UH Suite Concierge</span>
+      </a>
+      <div class="lang-sw" role="group" aria-label="Language switcher">
+        <button id="sw-en" class="active" onclick="setLang('en')">English</button>
+        <button id="sw-ja" onclick="setLang('ja')">日本語</button>
+        <button id="sw-zh" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" id="t-eyebrow"></span>
+        <h1 id="t-h1"></h1>
+        <p class="hero-sub" id="t-sub"></p>
+
+        <div class="voucher-box">
+          <span style="font-size:20px;line-height:1;">🎫</span>
+          <div>
+            <strong id="t-v-title"></strong>
+            <p id="t-v-body"></p>
+          </div>
+        </div>
+
+        <div class="badges" id="t-badges"></div>
+
+        <div class="hero-actions">
+          <a href="#mood-finder" class="btn btn-primary" id="t-cta-pick"></a>
+          <a href="#videos" class="btn btn-outline" id="t-cta-vid"></a>
+        </div>
+        <button type="button" class="viral-pill" id="t-viral-pill" onclick="watchClip('ig-claudipia')"></button>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-pair">
+          <img src="images/real_clinic_reception_monolith.jpg" alt="Hyunginjae Korean Medicine Clinic 2F/3F reception" />
+          <img src="images/real_clinic_lounge.jpg" alt="Hyunginjae warm lounge" />
+        </div>
+        <div class="photo-cap">
+          <strong id="t-cap-l"></strong>
+          <span id="t-cap-r"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 1: 2-Tap Mood Finder -->
+  <section id="mood-finder" class="paper-sec">
+    <div class="wrap">
+      <span class="eyebrow" id="t-m-eye"></span>
+      <h2 style="font-size:30px;" id="t-m-h2"></h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:4px;" id="t-m-sub"></p>
+
+      <div class="mood-grid" id="mood-grid"></div>
+
+      <div class="needle-bar">
+        <div>
+          <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--forest);" id="t-n-ask"></p>
+          <div class="needle-pills">
+            <button type="button" class="npill active" id="n-ok" onclick="setNeedlePref(false)"></button>
+            <button type="button" class="npill" id="n-no" onclick="setNeedlePref(true)"></button>
+          </div>
+          <p id="t-n-hint" style="display:none;font-size:12px;color:var(--forest);font-weight:500;margin-top:6px;"></p>
+        </div>
+        <div class="rec-box">
+          <div>
+            <span class="eyebrow" style="margin-bottom:2px;" id="t-rec-pre"></span>
+            <div class="rec-title" id="t-rec-title"></div>
+            <div style="font-size:12px;color:var(--muted);" id="t-rec-meta"></div>
+          </div>
+          <a href="#packages" class="btn btn-gold" id="t-rec-btn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: 6 Friendly Packages -->
+  <section id="packages" class="pkg-sec">
+    <div class="wrap">
+      <span class="eyebrow" id="t-p-eye"></span>
+      <h2 style="font-size:34px;" id="t-p-h2"></h2>
+      <p style="font-size:14px;color:var(--muted);max-width:680px;margin-top:6px;" id="t-p-sub"></p>
+
+      <div class="pkg-grid" id="pkg-grid"></div>
+    </div>
+  </section>
+
+  <!-- Step 3: Screened High-View Visitor Clips -->
+  <section id="videos" class="paper-sec">
+    <div class="wrap">
+      <div class="vid-head">
+        <div>
+          <span class="eyebrow" id="t-v-eye"></span>
+          <h2 style="font-size:32px;" id="t-v-h2"></h2>
+          <p style="font-size:13.5px;color:var(--muted);max-width:660px;margin-top:4px;" id="t-v-sub"></p>
+        </div>
+        <div class="lang-sw">
+          <button id="vt-ig" class="active" onclick="setVideoTab('instagram')"></button>
+          <button id="vt-yt" onclick="setVideoTab('youtube')"></button>
+        </div>
+      </div>
+
+      <div id="featured-vid"></div>
+      <div class="vid-grid" id="vid-grid"></div>
+      <div id="vid-toggle-wrap" style="text-align:center;margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- 4 Reassurance Answers -->
+  <section class="reassure-sec">
+    <div class="wrap">
+      <h2 style="font-size:30px;" id="t-r-h2"></h2>
+      <div class="reassure-grid" id="reassure-grid"></div>
+    </div>
+  </section>
+
+  <!-- Step 4: Express Elevator Pass + Real Messenger & WeChat QR -->
+  <section id="reserve" class="reserve-sec">
+    <div class="wrap reserve-grid">
+      <div class="book-box">
+        <span class="eyebrow" id="t-b-eye"></span>
+        <h2 style="font-size:30px;" id="t-b-h2"></h2>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:4px;" id="t-b-sub"></p>
+
+        <div class="chosen-bar" id="chosen-bar"></div>
+
+        <form id="stay-form" onsubmit="submitStayForm(event)">
+          <div class="fgrid">
+            <div class="span2">
+              <label for="f-pkg" id="tl-pkg"></label>
+              <select id="f-pkg" onchange="onPkgSelectChange()"></select>
+            </div>
+            <div>
+              <label for="f-name" id="tl-name"></label>
+              <input id="f-name" type="text" required />
+            </div>
+            <div>
+              <label for="f-room" id="tl-room"></label>
+              <input id="f-room" type="text" />
+            </div>
+            <div>
+              <label for="f-time" id="tl-time"></label>
+              <input id="f-time" type="text" required />
+            </div>
+            <div>
+              <label for="f-guests" id="tl-guests"></label>
+              <select id="f-guests"></select>
+            </div>
+            <div class="span2">
+              <label for="f-needle" id="tl-needle"></label>
+              <select id="f-needle"></select>
+            </div>
+            <div>
+              <label for="f-mtype" id="tl-mtype"></label>
+              <select id="f-mtype">
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="LINE">LINE</option>
+                <option value="WeChat">WeChat</option>
+                <option value="KakaoTalk">KakaoTalk</option>
+                <option value="Walk-in">Direct Walk-in (2F/3F)</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-mval" id="tl-mval"></label>
+              <input id="f-mval" type="text" />
+            </div>
+            <div class="span2 checks">
+              <label class="check-lbl"><input id="f-voucher" type="checkbox" checked /> <span id="tl-voucher"></span></label>
+              <label class="check-lbl"><input id="f-mom" type="checkbox" /> <span id="tl-mom"></span></label>
+            </div>
+            <div class="span2">
+              <label for="f-notes" id="tl-notes"></label>
+              <input id="f-notes" type="text" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%;margin-top:14px;padding:13px;" id="t-submit"></button>
+        </form>
+
+        <div class="pass-card" id="pass-card">
+          <strong style="font-size:20px;font-family:'Cormorant Garamond','Noto Serif KR',serif;" id="t-pass-h"></strong>
+          <p style="font-size:12.5px;color:var(--muted);" id="t-pass-sub"></p>
+          <div class="pass-banner">
+            <div>
+              <div style="font-size:10px;letter-spacing:.18em;color:var(--sand);">UH SUITE PASS CODE</div>
+              <div class="pass-code" id="pass-code"></div>
+            </div>
+            <button type="button" class="btn btn-gold" onclick="copyPassText()" id="t-copy-pass"></button>
+          </div>
+          <pre class="pass-pre" id="pass-pre"></pre>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://wa.me/qr/FOYIGROWSDAKO1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp ↗</a>
+            <a href="https://line.me/R/ti/p/@hyunginjae_gangnam" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LINE (@hyunginjae_gangnam) ↗</a>
+          </div>
+        </div>
+
+        <p style="font-size:11.5px;color:var(--muted);margin-top:14px;" id="t-disc"></p>
+      </div>
+
+      <div>
+        <div class="channel-panel">
+          <h3 id="t-ch-h3"></h3>
+          <p style="font-size:12.5px;color:rgba(234,226,214,.85);margin-top:5px;" id="t-ch-sub"></p>
+
+          <div class="ch-links">
+            <a href="https://wa.me/qr/FOYIGROWSDAKO1" target="_blank" rel="noopener noreferrer" class="ch-link">
+              <span>WhatsApp Official Concierge</span><span>↗</span>
+            </a>
+            <a href="https://line.me/R/ti/p/@hyunginjae_gangnam" target="_blank" rel="noopener noreferrer" class="ch-link">
+              <span>LINE (@hyunginjae_gangnam)</span><span>↗</span>
+            </a>
+            <a href="https://pf.kakao.com/_xlxcxoxgn" target="_blank" rel="noopener noreferrer" class="ch-link">
+              <span>KakaoTalk Channel</span><span>↗</span>
+            </a>
+          </div>
+
+          <div class="wechat-card">
+            <img src="https://hyunginjae.com/img/sns/wechat-qr.png" alt="Hyunginjae Official WeChat QR (yingrenzhai)" />
+            <div style="font-size:12px;">
+              <strong style="color:var(--forest);">WeChat Official</strong>
+              <p style="color:var(--muted);margin:3px 0;" id="t-wx-hint"></p>
+              <p style="font-family:monospace;font-size:14px;font-weight:700;margin-bottom:6px;">yingrenzhai</p>
+              <button type="button" class="btn btn-forest" style="padding:5px 10px;font-size:11px;" onclick="copyWechat()" id="t-wx-btn"></button>
+            </div>
+          </div>
+
+          <div style="font-size:12px;line-height:1.7;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;">
+            <div>Tel: <a href="tel:+82-2-540-8875" style="color:#fff;">+82-2-540-8875</a></div>
+            <div id="t-addr"></div>
+            <div>Mon–Fri 10:00–19:00 · Sat &amp; Holidays 10:00–17:00 (Sun Closed · KST)</div>
+          </div>
+        </div>
+
+        <div class="sub-links">
+          <a href="https://hyunginjae.com/en/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex:1;" id="t-site-link">hyunginjae.com ↗</a>
+          <a href="https://map.naver.com/p/entry/place/517992905" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex:1;">Naver Map ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <strong style="color:var(--gold-soft);font-family:'Cormorant Garamond',serif;font-size:16px;">HYUNGINJAE KOREAN MEDICINE CLINIC (형인재한의원 · 螢仁齋)</strong>
+        <p id="t-foot-addr"></p>
+        <p>Chief Director: Dr. Myunghwi Hong (Kyung Hee Univ.) · Tel: +82-2-540-8875 · Email: hijclinic8875@gmail.com</p>
+      </div>
+      <div>
+        <p style="margin-bottom:6px;color:var(--gold-soft);font-weight:600;">Official Instagram &amp; Channels</p>
+        <p style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="https://www.instagram.com/hyunginjae_global/" target="_blank" rel="noopener noreferrer" style="color:#fff;">Instagram Global (@hyunginjae_global) ↗</a>
+          <a href="https://www.instagram.com/hyunginjae_jp/" target="_blank" rel="noopener noreferrer" style="color:#fff;">Instagram Japan (@hyunginjae_jp) ↗</a>
+          <a href="https://hyunginjae.com/en/" target="_blank" rel="noopener noreferrer" style="color:#fff;">hyunginjae.com ↗</a>
+        </p>
+        <p style="margin-top:6px;">Korean Gov. Registered International Medical Institution</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="#packages" class="btn btn-outline" style="flex:1;padding:10px 8px;" id="t-mb-pkg">Packages (6)</a>
+    <a href="#reserve" class="btn btn-gold" style="flex:1;padding:10px 8px;" id="t-mb-pass">Elevator Pass</a>
+  </div>
+
+  <script>
+    // Optional: set to your deployed Vercel endpoint e.g. 'https://atelier.hyunginjae.com/api/stay-booking'
+    const STAY_API_URL = '';
+
+    const OFFICIAL_ROOT = {
+      en: 'https://hyunginjae.com/en',
+      ja: 'https://hyunginjae.com/ja',
+      zh: 'https://hyunginjae.com/zh-hans'
+    };
+
+    const MOODS = [
+      { id:'fatigue', emoji:'✈️', rec:'gap-time-reset',
+        label:{ en:'Flight & Shopping Fatigue', ja:'移動・買い物の疲れに', zh:'飞行及逛街疲劳舒缓' },
+        hint:{ en:'Stiff neck, heavy shoulders, tight schedule between Gangnam stops', ja:'首・肩のこり、江南スケジュール合間のスキマ時間に', zh:'肩颈僵硬、想在江南行程间隙轻松放松' } },
+      { id:'mom', emoji:'👵', rec:'mom-senior-comfort',
+        label:{ en:'For Mom / Grandma in Suite', ja:'ご両親・お母様のリラックスに', zh:'陪妈妈 / 长辈舒缓护理' },
+        hint:{ en:'Calm private room while family shops — zero rough cracking', ja:'ご家族の買い物中に安心の個室ケア（無理な矯正なし）', zh:'家人逛街时长辈可安心在单间休养（轻柔无暴力按压）' } },
+      { id:'debloat', emoji:'💧', rec:'debloat-herbal',
+        label:{ en:'Puffy / Post-Skin-Clinic', ja:'むくみ・美容施術後のケア', zh:'旅行浮肿 / 医美后消肿' },
+        hint:{ en:'Morning puffiness, salty dinners, or post-dermatology swelling', ja:'フライト・塩分・皮膚科施術後のすっきりむくみケア', zh:'缓解长途飞行、韩国美食或皮肤科项目后的面部与全身浮肿' } },
+      { id:'lift', emoji:'✨', rec:'first-timer-lift',
+        label:{ en:'First-Time K-Beauty Lift', ja:'初めての小顔・リフト体験', zh:'首次温和 K-Beauty 提升' },
+        hint:{ en:'Calm 1:1 alternative to busy factory clinics — zero downtime', ja:'大型クリニックが苦手な方へ・院長1:1でダウンタイムなし', zh:'拒绝流水线皮肤科！院长1对1温和紧致，无恢复期' } },
+      { id:'body', emoji:'🧘', rec:'no-needle-body',
+        label:{ en:'No-Needle Body Line', ja:'鍼なしボディラインケア', zh:'无针轻盈塑形体验' },
+        hint:{ en:'100% needle-free CoreSculpt & Ulfit session for abdomen/legs', ja:'鍼を一切使わないCoreSculpt＆Ulfit温感スリミング', zh:'全程不使用针灸，仅以 CoreSculpt 与 Ulfit 放松塑形' } },
+      { id:'gift', emoji:'🎁', rec:'gift-bar-15m',
+        label:{ en:'15-Min Family Gifts', ja:'15分で家族お土産・常備薬', zh:'15分钟全家伴手礼挑选' },
+        hint:{ en:'Complimentary tea & 15-min doctor consult for gold-leaf anti-aging & family gifts', ja:'無料韓方茶＆15分院長相談（純金箔アンチエイジング処方・植物性お土産）', zh:'15分钟免费茶歇看诊，定制纯金箔抗衰方及多语种草本伴手礼' } }
+    ];
+
+    const PACKAGES = [
+      {
+        id:'gap-time-reset', mood:'fatigue', num:'01',
+        img:'images/real_clinic_treatment_2f.jpg',
+        path:'/clinic/hanbang/', vid:'ig-de1nq',
+        duration:{ en:'45–50 Min', ja:'45〜50分', zh:'45~50分钟' },
+        badge:{ en:'MOST APPROACHABLE · GAP-TIME', ja:'スキマ時間人気 No.1', zh:'最易入门 · 间隙放松' },
+        title:{ en:'Gap-Time Travel Recovery & Custom Herbal Pack', ja:'江南スキマ時間 旅疲れ回復＆処方韓薬パック', zh:'江南间隙 旅途疲劳恢复与定制韩药套餐' },
+        hook:{
+          en:'Already booked your skin clinics? Step downstairs in comfy clothes for a custom Travel Recovery Herbal Pack, gentle neck/shoulder tension care, and warm tea.',
+          ja:'皮膚科の予約前後や買い物の合間に。部屋着のまま降りて、体質に合わせた「旅疲れ回復韓薬パック」と首・肩の優しいほぐし＆温かい韓方茶でふっと一息。',
+          zh:'已安排好皮肤科行程？穿舒适便装下楼即可定制“旅途疲劳恢复韩药包”，配合轻柔肩颈舒缓与暖心韩方茶，轻松恢复活力。'
+        },
+        ideal:{
+          en:'Travelers between Gangnam clinics, stiff neck/shoulders or tired digestion from flights, Japanese & Chinese repeat visitors',
+          ja:'皮膚科の合間・フライトや歩き疲れ・旅先の胃腸や睡眠乱れ・韓医院が初めての方',
+          zh:'行程间隙休息、长途飞行或暴走疲劳、旅途肠胃疲乏、常客深度调理'
+        },
+        steps:{
+          en:['Warm welcome tea + 1:1 pulse, fatigue & digestion check with Dr. Hong','Gentle neck/shoulder tension release + micro-acupuncture OR 100% No-Needle warm circulation care (manual Chuna optional on request)','Take-home bespoke Travel Recovery Herbal Medicine Pack tailored for your Seoul trip'],
+          ja:['温かい韓方茶 ＋ 洪明輝代表院長による1:1脈診・疲労＆胃腸チェック','優しい首肩の筋膜＆巡りケア（極細鍼 または 鍼なし温感ケア／ご希望の方のみ推拿追加OK）','ご滞在中の疲労・巡り・胃腸を整える「オーダーメイド旅疲れ回復韓薬（携帯パック）」をその場でお渡し'],
+          zh:['温热韩方欢迎茶 + 洪明辉代表院长1对1脉诊与疲劳/脾胃评估','轻柔肩颈筋膜舒缓与循环护理（可选极细微针或100%无针温感护理；推拿可按个人喜好另选）','现场配制带回房间的定制「旅途恢复韩药随身包」，助力首尔行程中的精力与循环调整']
+        },
+        prose:{
+          en:'Designed as our easiest entry point with zero polarizing bone-cracking: Dr. Hong checks your pulse and energy first, releases travel tightness gently, and prepares a tailored travel herbal pack you can carry straight back upstairs to your suite.',
+          ja:'強い矯正や痛みを伴わない一番人気の入門メニューです。洪院長が脈と体調を確認し、優しいほぐし＆巡りケアに加えてお部屋で飲めるオーダーメイド韓薬をご用意します。',
+          zh:'无需担心强力掰骨手法的入门首选！洪院长先通过把脉了解您的疲劳与循环状态，温和舒缓后再配制便携旅途恢复韩药，让您轻松带回房间服用。'
+        },
+        note:{
+          en:'Includes bespoke Travel Herbal Pack · Gentle manual Chuna available on request · UH Suite ₩50,000 voucher applies cleanly.',
+          ja:'オーダーメイド旅疲れ韓薬パック付 · 推拿は希望時のみオプション · 50,000ウォン宿泊者バウチャー適用可。',
+          zh:'含定制旅途恢复韩药包 · 推拿手法仅按需加选 · 50,000韩元礼券可直接清晰抵扣。'
+        }
+      },
+      {
+        id:'mom-senior-comfort', mood:'mom', num:'02',
+        img:'images/real_clinic_lounge.jpg',
+        path:'/clinic/hanbang/', vid:'ig-duagv',
+        duration:{ en:'50 Min', ja:'50分', zh:'50分钟' },
+        badge:{ en:'FAMILY & SENIOR CARE', ja:'ご両親・母娘に安心', zh:'孝亲首选 · 长辈关怀' },
+        title:{ en:'Mom & Senior Gentle Comfort', ja:'お母様・シニアのための穏やか全身ケア', zh:'妈妈与长辈 温和舒养专案' },
+        hook:{
+          en:'While younger family members shop in Gangnam, Mom or Grandma can relax one elevator ride down in a quiet, respectful 1:1 room.',
+          ja:'ご家族がショッピングやお出かけの間、お母様・お祖母様が同じ建物の静かな個室で安心して過ごせる優しいプログラムです。',
+          zh:'家人在江南逛街或做医美时，妈妈或长辈只需乘电梯下楼，就能在安静体贴的私密单间安心休养。'
+        },
+        ideal:{
+          en:'Moms or grandmothers resting in the suite, stiff lower back/knees/heavy legs after walking Seoul',
+          ja:'部屋で待つお母様・お祖母様、歩き疲れによる腰・膝・脚の重だるさに',
+          zh:'在酒店休息的妈妈/长辈、首尔步行后的腰背/膝盖/双腿酸沉'
+        },
+        steps:{
+          en:['Unhurried 1:1 conversation with Dr. Hong (translator/concierge support at reception)','Warm soothing comfort for shoulders, lower back, knees & tired legs (zero rough cracking)','Gentle optional acupuncture OR 100% No-Needle warm compress & quiet tea rest'],
+          ja:['洪院長とのゆったり1:1問診（ご同伴者・スマホ翻訳でのサポートも丁寧に対応）','肩・腰・膝・ふくらはぎを優しくほぐす穏やかケア（強い刺激は一切なし）','極細鍼 または 鍼なし温熱リリース ＋ ラウンジでの温かい韓方茶'],
+          zh:['洪院长从容细致的1对1面诊（提供多语种翻译及贴心指引）','针对肩颈、腰背、膝部及小腿的温和放松（绝无强力按压）','可选轻柔微针或100%无针温敷舒缓 + 安静茶歇休养']
+        },
+        prose:{
+          en:'Family members can book on Mom’s behalf in 30 seconds! We check comfort level and walking pace, and guide her gently back to the elevator.',
+          ja:'お子様・ご家族からの代理予約も30秒で完了。お体の状態に合わせてゆっくりペースを調整し、終了後はエレベーターまで丁寧にお送りします。',
+          zh:'子女可直接为长辈代约！全程贴心留意长辈舒适度，可从旁照护并引导乘电梯安全回房。'
+        },
+        note:{
+          en:'100% Private Suite · Female staff assistance available · UH Suite ₩50,000 voucher eligible.',
+          ja:'完全個室 · 女性スタッフ補助リクエスト可 · 50,000ウォンご宿泊者バウチャー対象。',
+          zh:'100%私密单人房 · 可安排女性医护协助 · 适用50,000韩元礼券。'
+        }
+      },
+      {
+        id:'debloat-herbal', mood:'debloat', num:'03',
+        img:'images/botanical_herbal_stilllife.jpg',
+        path:'/treatment/gamryang-bisaek/', vid:'ig-da69x',
+        duration:{ en:'20–50 Min', ja:'20〜50分', zh:'20~50分钟' },
+        badge:{ en:'NICHE FAVORITE · DE-BLOAT', ja:'むくみ韓方・隠れ人気', zh:'人气消肿 · 韩方内调' },
+        title:{ en:'Post-Flight & Post-Beauty De-Bloat Pack', ja:'むくみリセット韓方＋巡りケアパック', zh:'飞行 / 医美后 消肿韩方调理包' },
+        hook:{
+          en:'Face puffy from long flights, late-night Korean BBQ, or recent dermatology lasers? Get doctor-tailored De-Bloat Herbal care + circulation relief.',
+          ja:'長距離フライト・塩分の多い韓国グルメ・皮膚科施術後の腫れやむくみに。院長処方の「むくみケア韓薬」と優しい循環施術のセット。',
+          zh:'飞行水肿、韩餐重盐或刚做完医美项目脸部肿胀？院长把脉配制温和去水肿韩药，配合快速循环疏通。'
+        },
+        ideal:{
+          en:'Swollen face/ankles after travel or beauty procedures, guests wanting light internal recovery without harsh pills',
+          ja:'旅行中・皮膚管理後の腫れ・むくみ対策、日本・海外基準で安全な韓薬が欲しい方',
+          zh:'旅途水肿、光电/注射后希望更快消肿、不愿服用刺激性药物的宾客'
+        },
+        steps:{
+          en:['1:1 pulse & water-retention check by Dr. Hong (15 min)','Optional 30-min gentle circulation acupuncture OR No-Needle facial/neck release','Custom 100% Plant-Based De-Bloat Herbal Pack (easy stick/pouch format) for your stay or flight home'],
+          ja:['洪代表院長による1:1脈診・水分滞留（むくみ）チェック（約15分）','【選択可】30分の優しい巡り鍼 または 鍼なしフェイスライン循環リリース','体に優しい植物由来「むくみケア韓方スティック/パウチ」をご提案'],
+          zh:['洪代表院长1对1把脉及水肿体质评估（15分钟）','可选30分钟循环微针 或 全程无针面部/颈部循环疏通','配制温和植物草本消肿韩方（便携条装/袋装，伴随多语种服用指南）']
+        },
+        prose:{
+          en:'Unlike harsh chemical diuretics, our bespoke botanical de-bloat formulas support natural lymphatic & digestive fluid balance using 100% plant-derived traditional herbs.',
+          ja:'強い化学利尿剤に頼らず、韓国伝統の巡り・脾胃バランスに配慮した植物由来処方で体の中からすっきり整えます。',
+          zh:'不同于强效化学利尿成分，我们采用温和健脾行水的天然草本配方，温柔辅助体内循环与水分代谢。'
+        },
+        note:{
+          en:'100% Plant-Derived Formula · Multilingual ingredient card included · ₩50,000 voucher applicable.',
+          ja:'植物由来100％処方 · 日本語/英語 成分案内書付 · 50,000ウォンバウチャー適用可。',
+          zh:'天然植物配方 · 附多语种成分说明卡 · 适用50,000韩元礼券。'
+        }
+      },
+      {
+        id:'first-timer-lift', mood:'lift', num:'04',
+        img:'images/real_clinic_reception_monolith.jpg',
+        path:'/treatment/facial-asymmetry-acupuncture/', vid:'ig-claudipia',
+        duration:{ en:'70–80 Min', ja:'70〜80分', zh:'70~80分钟' },
+        badge:{ en:'SIGNATURE · EAST MEETS TECH', ja:'シグネチャー・非手術リフト', zh:'旗舰精选 · 东方美学×科技' },
+        title:{ en:'First-Timer K-Beauty Lift (No Factory)', ja:'安心の1対1 小顔バランス＆リフト', zh:'初次体验 · 非流水线 K-Beauty 提升' },
+        hook:{
+          en:'Curious about Korean lifting in Singapore/US style without assembly-line rushing? Dr. Hong explains all 4 facial layers honestly, then pairs V-RO HIFU & UMS EMS.',
+          ja:'工場型クリニックは不安…という方へ。代表院長が「骨・顎関節・筋肉・姿勢」の4層を正直に診断し、V-RO HIFU＆EMSを1対1で丁寧に施術。',
+          zh:'担心大型工厂店冷漠赶场？洪院长亲自客观分析骨骼·关节·肌肉·体态4层结构，再结合 V-RO 超声与 UMS EMS。'
+        },
+        ideal:{
+          en:'Singapore, Indonesia, US & global first-timers wanting natural jawline symmetry with zero social downtime',
+          ja:'シンガポール・欧米・初めての韓国美容リフト体験、自然なフェイスラインを目指す方',
+          zh:'新加坡/印尼/北美等首次来韩体验轻医美、追求自然下颌线与无恢复期的宾客'
+        },
+        steps:{
+          en:['20-Min Honest 4-Layer Facial Balance Diagnosis by Dr. Hong (no exaggerated promises)','Gentle TMJ/neck Chuna + optional Mi-in facial acupuncture (skip needles if you prefer!)','V-RO Lifting (HIFU) & UMS Facial EMS firming finish with soothing mask'],
+          ja:['20分 洪院長による正直な4層バランス診断（できること・できないことを明確にご説明）','優しい顎・頸椎チュナ ＋ 美人鍼（※鍼なし機器中心への変更も可能）','V-RO (HIFU) ＋ UMS フェイシャルEMSによる引き締め＆鎮静仕上げ'],
+          zh:['20分钟 洪院长坦诚4层结构面诊（不夸大效果，客观说明可行范围）','轻柔颌面/颈椎推拿 + 可选美颜针（怕针可跳过，直接仪器操作）','V-RO 超声提升 + UMS 面部 EMS 紧致轮廓收尾护理']
+        },
+        prose:{
+          en:'Featured in @claudipia’s 1.4M+ views viral Seoul visit and @jessicaleekorea’s 254K+ Reel: releasing tight jaw & neck muscles first helps your lift look balanced and natural.',
+          ja:'140万回以上再生された@claudipiaの動画や25万回再生の人気リールで紹介。姿勢・噛み締め筋肉・首のバランスを整えてからリフトアップを行います。',
+          zh:'获播放超140万次的 @claudipia 探店实录及25万播放热门 Reel 推荐：先放松紧张咬肌与颈部肌群，再进行仪器紧致，面部线条更自然柔和。'
+        },
+        note:{
+          en:'Zero downtime · Choose "Gentle Mi-in Needles" or "100% Machine + Chuna Only" · ₩50,000 voucher eligible.',
+          ja:'ダウンタイムゼロ · 「美人鍼あり」または「鍼なし機器＋推拿のみ」選択可 · 50,000ウォンバウチャー可。',
+          zh:'零恢复期 · 可自由选择“配合美颜针”或“纯仪器+推拿无针版” · 适用50,000韩元礼券。'
+        }
+      },
+      {
+        id:'no-needle-body', mood:'body', num:'05',
+        img:'images/clinic_sanctuary_hero.jpg',
+        path:'/treatments/gamryang-slimming/', vid:'ig-da69x',
+        duration:{ en:'60 Min', ja:'60分', zh:'60分钟' },
+        badge:{ en:'100% NEEDLE-FREE · BODY', ja:'鍼なし・ボディ専用', zh:'100%无针 · 身体线条' },
+        title:{ en:'No-Needle Body Line & Heavy-Leg Reset', ja:'完全鍼なし ボディライン＆脚むくみケア', zh:'100%无针 · 体态线条与美腿舒缓' },
+        hook:{
+          en:'Lie back comfortably for 60 minutes with CoreSculpt & Ulfit Body HIFU — zero needles, zero pain anxiety, effortless confidence.',
+          ja:'鍼が苦手な方も完全安心。横になっているだけで、CoreSculpt・Ulfitボディ機器が気になるお腹や脚のむくみ・ラインに働きかけます。',
+          zh:'怕针也能安心躺享60分钟！全程不用针灸，仅用 CoreSculpt 磁塑与 Ulfit 身体超声，轻松改善腰腹与双腿沉重感。'
+        },
+        ideal:{
+          en:'Needle-averse guests, bloated legs after walking, targeting abdomen/thighs/arms in a private room',
+          ja:'鍼が怖い方・脚のパンパンむくみ・お腹や二の腕を気軽にケアしたい方',
+          zh:'害怕针灸的宾客、久走双腿肿胀、想在私密单间改善腰腹/手臂/大腿线条'
+        },
+        steps:{
+          en:['Quick InBody body-composition & metabolic check with Dr. Hong','100% Needle-Free CoreSculpt & Ulfit targeted body contouring session','Optional bespoke herbal body-balance stick consultation if desired'],
+          ja:['InBody体成分測定 ＋ 洪院長によるシンプルな代謝・体質アドバイス','鍼を使わない CoreSculpt ＋ Ulfit ボディ集中的ケア（完全個室）','ご希望の方のみ、体に優しい携帯ボディケア韓方のご案内'],
+          zh:['InBody 体成分检测 + 洪院长1对1代谢与循环评估','全程无针 CoreSculpt 肌肉磁塑 + Ulfit 身体超声紧致护理','仅按需提供温和便携代谢韩方咨询（绝不强推）']
+        },
+        prose:{
+          en:'Seen on our @hyunginjae_global creator Reel (13K+ views): medical-grade Korean clinic technology in a cozy spa atmosphere without any needles.',
+          ja:'海外クリエイターにも大好評の「完全鍼なし」ボディケア。リラックスした個室空間で最新ボディ機器をご体験いただけます。',
+          zh:'海外达人实拍好评的无针身体护理！在如同精品酒店水疗般的私密空间内轻松体验韩国院线身体科技设备。'
+        },
+        note:{
+          en:'100% Needle-Free · Private room & female staff support · ₩50,000 voucher applicable.',
+          ja:'完全鍼なし · 個室＆女性スタッフ対応可 · 50,000ウォン宿泊者バウチャー対象。',
+          zh:'全程无针 · 私密单间+女性医护协助 · 适用50,000韩元礼券。'
+        }
+      },
+      {
+        id:'gift-bar-15m', mood:'gift', num:'06',
+        img:'images/hongun_hero.jpg',
+        path:'/herbal/gongjindan-gyeongokgo/', vid:'ig-shiyemis',
+        duration:{ en:'15–20 Min', ja:'15〜20分', zh:'15~20分钟' },
+        badge:{ en:'EXPRESS · FAMILY GIFTS & REMEDIES', ja:'15分特急 · お土産＆常備薬', zh:'15分钟快诊 · 全家伴手礼' },
+        title:{ en:'15-Min Apothecary & Family Gift Bar', ja:'15分 院長相談＆家族お土産・常備薬バー', zh:'15分钟韩方伴手礼与家庭常备方定制' },
+        hook:{
+          en:'Drop by 2F/3F just to sip complimentary warm herbal tea and look around! Enjoy a relaxed 15-min doctor consult for gold-leaf wrapped anti-aging HONGUN v2, Gyeongokgo, sleep pills, or digestion remedies.',
+          ja:'施術なしの見学＆無料韓方茶だけでも大歓迎！2F・3Fへふらっと降りて、純金箔包みの抗老化処方《紅雲 HONGUN》や瓊玉膏・安神丸・常備薬を院長に15分相談できます。',
+          zh:'不预约项目也可直接下楼免费喝热茶逛逛！15分钟由洪院长把脉甄选纯金箔抗衰拱辰丹《红云》、琼玉膏、安神丸与旅途常备方。'
+        },
+        ideal:{
+          en:'Guests curious to look around first, gold-leaf anti-aging wellness seekers, thoughtful botanical gifts for parents & travel remedies',
+          ja:'まずは雰囲気を見学したい方・純金箔アンチエイジング処方・ご両親への上質なお土産選びに',
+          zh:'想先参观喝茶的宾客、体验纯金箔抗衰调理、为父母长辈挑选体面草本礼盒'
+        },
+        steps:{
+          en:['Complimentary warm herbal tea + 15-min pulse & constitution chat with Dr. Hong (comfy clothes OK)','Clear guidance on Gold-Leaf Wrapped Anti-Aging Prescription (HONGUN v2, for personal stay in Korea) vs Airport Carry-On Safe 100% Plant-Derived Gifts (alcohol-free & pork-free)','Signature clinic presentation box + EN/JA/ZH ingredient & dosage cards — zero pressure to buy'],
+          ja:['温かい無料韓方茶 ＋ 15分 院長との1対1相談（普段着のままでどうぞ）','「純金箔包みの抗老化処方《紅雲 v2》（韓国滞在中チャージ用）」と「空港持込OKの100%植物性ギフト（瓊玉膏・安神丸・お茶）」を丁寧にご案内','専用ギフトボックス梱包 ＋ 日本語/英語/中国語 成分カード付（見学だけでも大歓迎）'],
+          zh:['免费热茶款待 + 15分钟洪院长1对1体质咨询（无需更衣，便服直接下楼即可）','清晰区分“纯金箔抗衰处方《红云》v2（40%鹿茸·建议在韩期间服用）”与“出境100%植物安全伴手礼（琼玉膏/安神丸/草本茶）”','医院专属典雅礼盒包装 + 多语种成分说明卡，绝不强行推销']
+        },
+        prose:{
+          en:'Look closely at our pure edible gold-leaf wrapped anti-aging prescription HONGUN v2 (compounded fresh with 40% deer antler velvet tip for personal wellness during your Korea stay), alongside customs-safe 100% plant-based botanical gifts (zero animal derivatives, zero honey, zero alcohol) in sleek presentation boxes.',
+          ja:'当院の看板処方である純金箔包みのアンチエイジング拱辰丹《紅雲 v2》（鹿茸40％配合・韓国ご滞在中の活力維持専用）と、海外へ安全に持ち帰れる動物性・蜂蜜・アルコール不使用の100％植物性ライン（瓊玉膏・安神丸等）を専用ボックスでご案内します。',
+          zh:'可近距离了解含鹿茸40%的纯金箔包裹抗衰拱辰丹《红云》v2（仅建议在韩期间服用），以及采用100%植物、无动物成分、无蜂蜜、无酒精配方的合规便携伴手礼盒。'
+        },
+        note:{
+          en:'Complimentary Warm Herbal Tea · Browsing Welcome, No Treatment Required · ₩50,000 voucher eligible.',
+          ja:'無料韓方茶サービス · 見学・相談のみ大歓迎（施術なしOK）· 50,000ウォン券 適用可。',
+          zh:'免费品尝韩方热茶 · 欢迎随时参观咨询（无需做项目）· 适用50,000韩元礼券。'
+        }
+      }
+    ];
+
+    const VIDEOS = [
+      { id:'ig-claudipia', featured:true, platform:'instagram', url:'https://www.instagram.com/reel/DffS2TWhQaT/', embed:'https://www.instagram.com/reel/DffS2TWhQaT/embed/', creator:'@claudipia (6.3M+ Creator) · Tag: @hyunginjae_global', lang:'ES · Global Viral',
+        views:{ en:'1.4M+ Views · 109K Likes', ja:'140.7万回再生 · 10.9万いいね', zh:'140.7万次播放 · 10.9万点赞' },
+        title:{ en:'1.4M+ Views · "Day 8 in Korea: Facial & Body Balance Clinic"', ja:'140万再生 · 「韓国8日目：顔面非対称＆全身バランスクリニック体験」', zh:'140万+播放 · 「在韩国第8天：探访面部与体态平衡韩医院」' },
+        sum:{ en:'Mega-creator @claudipia visits @hyunginjae_global with Dr. Hong — showing how Korean facial symmetry care looks at body posture, muscle tension, and gentle non-surgical alignment together.', ja:'登録者630万人超の@claudipiaが@hyunginjae_globalへ来院！顔だけでなく全身の姿勢と筋肉の緊張から整える洪院長の丁寧な施術を分かりやすく紹介。', zh:'千万级影响力达人 @claudipia 实拍探访 @hyunginjae_global，直观呈现洪院长如何从全身姿势与肌肉张力出发进行非手术面部平衡护理。' } },
+      { id:'ig-dbfyu', platform:'instagram', url:'https://www.instagram.com/reel/DbfyUrVSzqa/', embed:'https://www.instagram.com/reel/DbfyUrVSzqa/embed/', creator:'@jessicaleekorea × @hyunginjae_global', lang:'EN / ES',
+        views:{ en:'254K Views', ja:'25.4万回再生', zh:'25.4万次播放' },
+        title:{ en:'254K Views · Pack Mi-in Facial Balance & Lifting Experience', ja:'25.4万再生 · 非手術フェイスライン（美人鍼・HIFU・EMS）体験', zh:'25.4万播放 · 非手术面部平衡与仪器紧致实拍体验' },
+        sum:{ en:'See the actual calm clinic interior, Dr. Hong consultation, V-RO HIFU, UMS EMS, gentle Mi-in acupuncture, and Chuna step by step.', ja:'実際の院内の雰囲気、洪院長カウンセリング、V-RO HIFU・EMS・美人鍼・推拿の流れがリアルに分かります。', zh:'实景展示安静优雅的诊室环境、洪院长面诊、V-RO 超声与 EMS 及温和针灸推拿全过程。' } },
+      { id:'ig-da5jx', platform:'instagram', url:'https://www.instagram.com/reel/Da5JXy8h0WP/', embed:'https://www.instagram.com/reel/Da5JXy8h0WP/embed/', creator:'@kidxri × @hyunginjae_global', lang:'English',
+        views:{ en:'38K Views', ja:'3.8万回再生', zh:'3.8万次播放' },
+        title:{ en:'38K Views · First-Timer Facial Acupuncture & Balance Visit', ja:'3.8万再生 · 海外ゲストの顔面バランス体験Vlog', zh:'3.8万播放 · 英文博主初探面部平衡护理实录' },
+        sum:{ en:'Friendly English walkthrough showing how relaxed and approachable a private Gangnam Korean medicine visit feels.', ja:'英語ゲストが実際に来院して感じた、リラックスできる雰囲気と施術レポート。', zh:'英文旅韩博主亲身记录，直观感受丝毫不紧张的私密韩医护理体验。' } },
+      { id:'ig-de1nq', platform:'instagram', url:'https://www.instagram.com/reel/De1NqOHM8yT/', embed:'https://www.instagram.com/reel/De1NqOHM8yT/embed/', creator:'@_apdl.s2_ × @hyunginjae_jp', lang:'日本語',
+        views:{ en:'18K Views', ja:'1.8万回再生', zh:'1.8万次播放' },
+        title:{ en:'18K Views · Japanese Guest 4-Step Neck & Fatigue Reset', ja:'1.8万再生 · 院長直診・首こり＆疲労回復4ステップ体験', zh:'1.8万播放 · 日本访客4步颈部放松与疲劳恢复体验' },
+        sum:{ en:'Ideal preview for busy travelers wanting pure fatigue & shoulder relief rather than noisy skin-clinic packages.', ja:'デスクワークや旅行の首・肩こりを院長直診の4ステップでじっくりほぐすリアル動画。', zh:'展示针对久坐低头与旅行颈肩酸痛的4步舒缓疗程，真实还原放松感。' } },
+      { id:'ig-da69x', platform:'instagram', url:'https://www.instagram.com/reel/Da_69XIxXlw/', embed:'https://www.instagram.com/reel/Da_69XIxXlw/embed/', creator:'@creator_mdd × @hyunginjae_global', lang:'English',
+        views:{ en:'13K Views', ja:'1.3万回再生', zh:'1.3万次播放' },
+        title:{ en:'13K Views · No-Needle De-Bloat & Body Contour (Ulfit + CoreSculpt)', ja:'1.3万再生 · 脈診＆最新ボディ機器(Ulfit・CoreSculpt)体験', zh:'1.3万播放 · 无针消肿与体态管理（Ulfit + CoreSculpt）' },
+        sum:{ en:'Walks through pulse & fatigue check, InBody scan, CoreSculpt, and Ulfit Body HIFU — easy to follow for first-time guests.', ja:'脈診・疲労チェックからInBody・CoreSculpt・Ulfitまで、鍼が苦手な方にも分かりやすい紹介リール。', zh:'从把脉疲劳检测、InBody 到 CoreSculpt 与 Ulfit，清晰展现无针身体管理的每一步。' } },
+      { id:'ig-duagv', platform:'instagram', url:'https://www.instagram.com/reel/DUaGvGmEtVO/', embed:'https://www.instagram.com/reel/DUaGvGmEtVO/embed/', creator:'@the_ace_sisters_and_mummy_fay', lang:'English',
+        views:{ en:'13K Views', ja:'1.3万回再生', zh:'1.3万次播放' },
+        title:{ en:'13K Views · Sisters & Mom Visit Together (Family-Friendly Comfort)', ja:'1.3万再生 · 母娘・姉妹でのリラックス来院＆ボディケア', zh:'1.3万播放 · 姐妹与妈妈同行体验（全家友好温馨氛围）' },
+        sum:{ en:'Watch a real mother-and-daughters trip visit — shows how welcoming, warm, and comfortable the clinic is for Moms & families.', ja:'お母様と姉妹が一緒に来院したリアルな様子。ご家族やシニアの方も緊張せず過ごせる雰囲気が伝わります。', zh:'母女姐妹同行实拍！一眼看到诊所对长辈与家庭客人的温暖照顾与轻松氛围。' } },
+      { id:'ig-brenda', platform:'instagram', url:'https://www.instagram.com/reel/DgKkHxwTE3q/', embed:'https://www.instagram.com/reel/DgKkHxwTE3q/embed/', creator:'@brendaencorea × @seoulbeautytrip_en', lang:'ES · Mom Visit',
+        views:{ en:'10K+ Views', ja:'1万回以上再生', zh:'1万+次播放' },
+        title:{ en:'10K+ Views · Bringing Mom for Gentle Korean Chuna & Relief', ja:'1万再生 · お母様と一緒に体験した温かい韓国チュナ整体', zh:'1万+播放 · 带妈妈来体验温和韩式推拿与全身舒缓' },
+        sum:{ en:'Heartwarming trip video of a daughter bringing her Mom for caring Korean medicine & Chuna relaxation.', ja:'娘さんがお母様を連れて来院したほっこり動画。シニアのご家族も安心して受けられる雰囲気が伝わります。', zh:'女儿带妈妈一同体验的暖心探店实录，完美展现诊所对长辈客人的细心呵护。' } },
+      { id:'ig-anwesha', platform:'instagram', url:'https://www.instagram.com/reel/DdWM5TRqFVb/', embed:'https://www.instagram.com/reel/DdWM5TRqFVb/embed/', creator:'@05.anwesha × @hyunginjae_global', lang:'English',
+        views:{ en:'10K+ Views · 432 Likes', ja:'1万再生 · 432いいね', zh:'1万+播放 · 432点赞' },
+        title:{ en:'10K+ Views · Comprehensive Facial Balance (Chuna + UMS + V-RO)', ja:'1万再生 · 英語レポ：推拿・UMS・V-RO・美容鍼トータルケア', zh:'1万+播放 · 英语全程实录：推拿+UMS+V-RO综合面部护理' },
+        sum:{ en:'Detailed English breakdown ideal for Singapore, Indonesia, and US guests curious about each step inside the room.', ja:'シンガポールや英語圏のゲストにも大好評！個室でのステップが丁寧に紹介されています。', zh:'英语详尽实拍，适合新加坡、印尼与北美访客提前了解诊室每一步体验。' } },
+      { id:'ig-shiyemis', platform:'instagram', url:'https://www.instagram.com/reel/DdikYW5hkfm/', embed:'https://www.instagram.com/reel/DdikYW5hkfm/embed/', creator:'@shiyemis × @hyunginjae_global', lang:'EN / TR',
+        views:{ en:'9.8K Views', ja:'9,799回再生', zh:'9,799次播放' },
+        title:{ en:'9.8K Views · Chuna, Cupping, Acupuncture & Take-Home Herbal Care', ja:'9,799再生 · 伝統韓方ケア（推拿・カッピング・鍼）＆お持ち帰り韓方製品', zh:'9,799播放 · 传统韩方理疗（推拿·拔罐·针灸）与随身韩方好物' },
+        sum:{ en:'Highlights both relaxing Korean traditional body care and the clinic’s curated herbal wellness products.', ja:'ゆったりとした伝統韓方ボディケアと、お土産に人気の院内韓方アイテムを両方チェックできます。', zh:'同时呈现温和传统韩方身体护理与诊所甄选随身草本产品。' } },
+      { id:'yt-ytj9n', platform:'youtube', url:'https://www.youtube.com/shorts/yTj9nrwhmLE', embed:'https://www.youtube.com/embed/yTj9nrwhmLE?autoplay=1&rel=0', creator:'@hyunginjae_gangnam_jp', lang:'日本語 · Shorts',
+        views:{ en:'3.7K Views', ja:'3,700回再生', zh:'3,700次播放' },
+        title:{ en:'3.7K Views · Chuna Neck Release & Big Laugh Reaction', ja:'3,700再生 · 推拿（チュナ）首矯正のリアルなリアクション＆笑顔', zh:'3,700播放 · 颈部推拿即时舒缓与惊喜微笑实拍' },
+        sum:{ en:'Instant playback preview showing Dr. Hong’s approachable personality and genuine patient relief.', ja:'洪院長の優しい人柄と施術後のすっきり笑顔がそのまま伝わる人気ショート動画。', zh:'直接播放观看洪院长亲和诊疗风格与客人放松后的开心反应。' } },
+      { id:'yt-gpltz', platform:'youtube', url:'https://www.youtube.com/shorts/GpltzTvadoA', embed:'https://www.youtube.com/embed/GpltzTvadoA?autoplay=1&rel=0', creator:'@hij_global', lang:'English · Shorts',
+        views:{ en:'3.5K Views', ja:'3,500回再生', zh:'3,500次播放' },
+        title:{ en:'3.5K Views · Posture Alignment & Chuna Release', ja:'3,500再生 · 骨盤・姿勢バランスチェック＆推拿ケア', zh:'3,500播放 · 体态长短腿评估与推拿平衡调整' },
+        sum:{ en:'Top-viewed English Short showing how structural posture assessment feels in person.', ja:'英語チャンネル人気1位！姿勢の左右差チェックと推拿の流れをすぐ再生できます。', zh:'英文频道播放榜首！直观展示洪院长如何检查体态失衡并温和复位。' } },
+      { id:'yt-rvtbf', platform:'youtube', url:'https://www.youtube.com/shorts/RvtbFbudibs', embed:'https://www.youtube.com/embed/RvtbFbudibs?autoplay=1&rel=0', creator:'@hij_global', lang:'English · Shorts',
+        views:{ en:'1.6K Views', ja:'1,600回再生', zh:'1,600次播放' },
+        title:{ en:'1.6K Views · Seated Neck Release & Instant Smile', ja:'1,600再生 · 座ったままできる優しいネックリリース', zh:'1,600播放 · 坐姿温和颈部松解与放松瞬间' },
+        sum:{ en:'Short seated neck release clip — approachable even if you feel nervous about lying down for treatment.', ja:'ベッドに横になるのが緊張する方にもイメージしやすい座ったままの首ケア動画。', zh:'轻松坐姿即可舒缓颈部紧绷，消除首次就诊的紧张感。' } }
+    ];
+
+    const UI = {
+      en: {
+        title:'HYUNGINJAE · UH Suite The Gangnam Friendly Wellness Concierge',
+        topbar:'Same Building as UH Suite The Gangnam (2F & 3F) · Korean Gov. Registered International Clinic',
+        eyebrow:'UH SUITE GUEST PRIVATE CONCIERGE · 30-SEC ELEVATOR',
+        h1:'Take the Elevator Down.<br />Your Calm Seoul Wellness Sanctuary on 2F &amp; 3F.',
+        sub:'Never been to a Korean medicine clinic? No stress, no rushed factory lines, and no pressure. Pick a clear package below — come in comfy clothes or with your makeup on.',
+        vTitle:'Have a ₩50,000 UH Suite Guest Voucher?',
+        vBody:'Bring your voucher downstairs to 2F/3F! It applies transparently toward any package below — including 15-min gift consults, de-bloat care, or no-needle resets.',
+        badges:['No-Needle Options Available','Keep Your Makeup On','Comfy Clothes / Slippers OK','Mom & Groups (2–4) Welcome'],
+        ctaPick:'Find My Package (2 Taps)', ctaVid:'Watch Real Visitor Reels',
+        viralPill:'🔥 1.4M+ Views Viral Seoul Visit (@claudipia) · Watch Here →',
+        featBadge:'★ VIRAL SPOTLIGHT · 1.4M+ VIEWS',
+        mbPkg:'Packages (6)', mbPass:'Elevator Pass',
+        capL:'2F & 3F, Eltree Tower (Same Building as UH Suite)', capR:'100% Private Rooms · Dr. Myunghwi Hong',
+        openNow:'Open Now in Gangnam', opensToday:'Opens at 10:00 KST Today', closedToday:'Closed Sundays (Advance Requests Welcome)', afterHours:'Closed for Today · Leave a Slot Request',
+        mEye:'STEP 1 · 3-SECOND MENU FINDER', mH2:'Not sure what to pick? Tap how you feel right now.', mSub:'Zero medical jargon — tell us your vibe and needle preference to highlight the best fit.',
+        nAsk:'How do you feel about gentle acupuncture needles?', nOk:'Gentle Needles Are Fine', nNo:'🌿 Prefer NO Needles (Machine / Manual / Herbal Only)',
+        nHint:'All 6 packages below support a 100% needle-free option — just select "No Needles" in your booking!',
+        recPre:'RECOMMENDED FOR YOU', recBtn:'Jump & Select ↓',
+        pEye:'STEP 2 · PICK-AND-GO MENU (NO SURPRISES)', pH2:'6 Friendly UH Suite Packages', pSub:'Every card shows the exact 3 steps inside the room. Tap "+ Details" only if you want full notes or official hyunginjae.com links.',
+        chipNoNeedle:'🌿 No-Needle Option OK', chipVoucher:'🎫 ₩50,000 Voucher Applies', lblIdeal:'Best For', lblSteps:'What Happens Inside',
+        btnPick:'Pick This Package →', btnPicked:'✓ Selected · Go to Pass', btnMore:'+ Details & hyunginjae.com', btnLess:'− Hide Details',
+        btnOfficial:'Official Clinic Guide on hyunginjae.com ↗', btnWatch:'Watch Visitor Clip ▶',
+        vEye:'STEP 3 · REAL VISITOR CLIPS (UP TO 1.4M+ VIEWS)', vH2:'See What a Visit Actually Feels Like', vSub:'Featuring @claudipia’s 1.4M+ views Seoul visit alongside top English & Japanese creator Reels. Tap Play Preview to watch right here.',
+        tabIg:'Instagram Creator Visits (9)', tabYt:'Doctor Chuna & Smiles · YouTube (3)',
+        btnPlay:'Play Preview Here ▶', btnOpen:'Open Original ↗',
+        btnMoreVid:'Show More Visitor Reels', btnLessVid:'Show Fewer Reels',
+        rH2:'Never visited a Korean clinic before? 4 Quick Answers',
+        rCards:[
+          ['01 · NO PRESSURE','Will I be pressured into pricey plans?','Never. Even if you only want a 15-min gift consult or a single travel herbal reset with your UH Suite voucher, you are warmly welcome.'],
+          ['02 · NO-NEEDLE OK','I am scared of acupuncture needles!','You never have to get needles. Choose "No-Needle" on any package — we use gentle tension release, herbal packs, HIFU/EMS, Ulfit, or CoreSculpt instead.'],
+          ['03 · COMFY CLOTHES','Need to change or remove makeup?','Not for 01, 02, 03, 05, or 06! Wear comfy hotel clothes. Only Facial Lift (04) gently cleanses the jawline if needed.'],
+          ['04 · MOM & WARM TEA','Book for Mom or just stop by?','Yes! Many book Package 02 for Mom while shopping, or visit as a 2–4 person group. Even without booking, drop by for free warm tea & look around anytime!']
+        ],
+        bEye:'STEP 4 · 30-SECOND ELEVATOR PASS', bH2:'Reserve Your Same-Building Slot', bSub:'Submit below to generate your UH Suite Elevator Pass and optionally message us via WhatsApp, LINE, or WeChat.',
+        chosenPre:'Chosen Package: ',
+        lPkg:'Package', lName:'Your Name (or Mom’s Name)', phName:'e.g., Sarah Tan / Mrs. Lim',
+        lRoom:'UH Suite Room # (Optional)', phRoom:'e.g., 802 (or Walk-in)',
+        lTime:'Preferred Day & Time', phTime:'e.g., Today 4:30 PM / Tomorrow 11:00 AM',
+        lGuests:'Guests', gOpts:['1 Guest (Private 1:1 Room)','2 Guests (Duo / Mom + Daughter)','3–4 Guests (Family / Friends Rotation)'],
+        lNeedle:'Needle Preference', nOpts:['100% No Needles (Manual / Devices / Herbal Only)','Gentle Micro-Needles OK','Decide With Dr. Hong After Consultation'],
+        lMtype:'Preferred Reply App', lMval:'WhatsApp / LINE / WeChat ID or Phone', phMval:'e.g., +65 9XXX / LINE ID / WeChat ID',
+        lVoucher:'I have a ₩50,000 UH Suite Guest Voucher', lMom:'Booking for Mom / Parent / Senior companion',
+        lNotes:'Comfort Notes (Optional)', phNotes:'e.g., Female staff preferred, neck stiffness, interested in gold-leaf HONGUN...',
+        submit:'Get Instant Elevator Pass →',
+        passH:'UH Suite Elevator Pass Ready', passSub:'Show this code at 2F/3F reception (Eltree Tower) or send it straight to our concierge app below.',
+        copyPass:'Copy Pass Summary', copiedPass:'✓ Copied!',
+        disc:'* All clinical sessions and herbal prescriptions are tailored individually following an in-person evaluation by licensed Korean Medicine physician Dr. Myunghwi Hong. Individual comfort and outcomes vary.',
+        chH3:'Direct Real Clinic Channels & WeChat QR', chSub:'Prefer messaging directly before coming downstairs? Reach our Seoul desk using our verified official accounts.',
+        wxHint:'Scan WeChat QR or search ID:', wxBtn:'Copy WeChat ID', wxCopied:'Copied: yingrenzhai',
+        addr:'2F & 3F, 20 Yeoksam-ro 1-gil, Gangnam-gu, Seoul (Same Building as UH Suite)'
+      },
+      ja: {
+        title:'螢仁齋韓医院 · UHスイート江南 ご宿泊者様コンシェルジュ',
+        topbar:'UHスイート江南と同じ建物 2F・3F · 韓国保健福祉部登録 外国人患者誘致医療機関',
+        eyebrow:'UH SUITE GUEST PRIVATE CONCIERGE · エレベーター30秒',
+        h1:'エレベーターで30秒、<br />2F・3F 寛ぎのプライベート韓方ラウンジへ。',
+        sub:'韓国の美容皮膚科はもう予約済みの方も、初めての韓医院の方も大歓迎。メイクのまま・楽な服装で、分かりやすい明朗パッケージからすぐ選べます。',
+        vTitle:'50,000ウォン宿泊者バウチャーをお持ちですか？',
+        vBody:'そのまま2F・3F受付へお持ちください！旅疲れ韓薬リセット・むくみ韓方・15分お土産相談など全メニューに分かりやすく適用できます（無理な勧誘は一切ございません）。',
+        badges:['鍼なしメニュー選択可','メイクしたままでOK','部屋着・スリッパ来院可','お母様・2〜4名グループ歓迎'],
+        ctaPick:'2タップでメニュー診断', ctaVid:'人気インスタ動画を見る',
+        viralPill:'🔥 140万回再生ソウル訪問動画 (@claudipia) を見る →',
+        featBadge:'★ 注目バイラル · 140.7万回再生',
+        mbPkg:'メニュー (6)', mbPass:'館内パス・相談',
+        capL:'同じ建物（エルトリータワー）2F・3F', capR:'完全個室 · 洪明輝代表院長 1:1診療',
+        openNow:'ただいま診療中 (ソウル)', opensToday:'本日 10:00 オープン', closedToday:'日曜休診（明日以降の予約受付中）', afterHours:'本日の受付終了 · 明日以降の予約受付中',
+        mEye:'STEP 1 · 3秒メニュー診断', mH2:'迷ったら今の気分をタップしてください。', mSub:'難しい専門用語なし。お悩みと「鍼の有無」を選ぶだけで最適なパッケージが見つかります。',
+        nAsk:'鍼（はり）についてのご希望は？', nOk:'細い鍼なら大丈夫', nNo:'🌿 鍼は使いたくない（機器・推拿・韓薬のみ）',
+        nHint:'下にある全6メニューすべて「完全鍼なし」に変更できます。ご予約時にチェックするだけです！',
+        recPre:'あなたへのおすすめ', recBtn:'このメニューを見る ↓',
+        pEye:'STEP 2 · 選んでそのまま館内予約', pH2:'UHスイート宿泊者向け 6つの親切パッケージ', pSub:'院内で何をするか3ステップで一目で分かります。詳しい説明や公式サイト(hyunginjae.com)リンクは「+ 詳細」から開けます。',
+        chipNoNeedle:'🌿 鍼なし指定OK', chipVoucher:'🎫 5万ウォン券 適用可', lblIdeal:'おすすめ', lblSteps:'院内での流れ',
+        btnPick:'このパッケージを選ぶ →', btnPicked:'✓ 選択済み · パスへ', btnMore:'+ 詳細 ＆ 公式ページ', btnLess:'− 閉じる',
+        btnOfficial:'公式サイト(hyunginjae.com)で詳しく見る ↗', btnWatch:'実体験動画を見る ▶',
+        vEye:'STEP 3 · 実際の来院リアクション動画（最高140.7万再生）', vH2:'院内の雰囲気を動画でチェック', vSub:'140万再生を超えた@claudipiaの来院動画をはじめ、英語・日本語アカウントの人気リール＆YouTubeを厳選。ここから再生できます。',
+        tabIg:'インスタ体験リール (9)', tabYt:'院長チュナ・反応 YouTube (3)',
+        btnPlay:'この場で再生する ▶', btnOpen:'元動画を開く ↗',
+        btnMoreVid:'他の来院リールをもっと見る', btnLessVid:'動画リストをたたむ',
+        rH2:'初めての韓医院でも安心な4つの理由',
+        rCards:[
+          ['01 · 勧誘なし','高額なコースを強引に勧められませんか？','一切ございません。50,000ウォン券を使った1回限りの旅疲れ韓薬リセットや、15分のお土産相談だけでも快く歓迎いたします。'],
+          ['02 · 鍼なし選択','鍼が痛そうで少し怖いです…','鍼は必須ではありません！ご予約時に「鍼なし」をお選びいただければ、優しいほぐし・温感巡り・韓薬パック・V-RO・CoreSculpt・Ulfitのみでケアします。'],
+          ['03 · 部屋着OK','着替えやメイク落としは必要ですか？','01・02・03・05・06は普段着＆メイクのままで大丈夫です。04（小顔リフト）のみ必要に応じてフェイスラインを軽く整えます。'],
+          ['04 · ご家族・見学OK','お母様の代理予約や見学・お茶だけは？','はい！ご家族の買い物中にお母様をメニュー02でお預かりする予約も人気です。施術なしで見学＆無料の温かい韓方茶だけでも大歓迎です！']
+        ],
+        bEye:'STEP 4 · 30秒エレベーターパス発行', bH2:'館内コンシェルジュ予約リクエスト', bSub:'送信すると受付提示用の予約コードが発行され、LINE・WhatsApp・WeChatへもそのまま連絡できます。',
+        chosenPre:'選択中のパッケージ：',
+        lPkg:'ご希望パッケージ', lName:'お名前（またはお母様のお名前）', phName:'例：Tanaka Yumi',
+        lRoom:'UHスイートお部屋番号（任意）', phRoom:'例：802号室（未定も可）',
+        lTime:'ご希望日時', phTime:'例：本日16:30 ／ 明日11:00',
+        lGuests:'ご利用人数', gOpts:['1名様 (完全個室 1:1)','2名様 (ペア・母娘交差枠)','3〜4名様 (ご家族・グループ)'],
+        lNeedle:'鍼のご希望', nOpts:['完全鍼なし希望（推拿・機器・韓方のみ）','極細の鍼はOK','院長と相談して決めたい'],
+        lMtype:'ご希望の連絡ツール', lMval:'LINE ID / WhatsApp / WeChat', phMval:'例：LINE ID または +81-90-...',
+        lVoucher:'UHスイート 50,000ウォンバウチャーを利用する', lMom:'お母様・ご両親・シニアの方の代理予約',
+        lNotes:'ご要望メモ（任意）', phNotes:'例：女性スタッフ希望、金箔《紅雲》や見学希望など',
+        submit:'館内エレベーターパスを発行する →',
+        passH:'UHスイート 館内パス発行完了', passSub:'このまま2F・3F受付にご提示いただくか、下のLINE・WhatsAppよりお知らせください。',
+        copyPass:'予約内容をコピー', copiedPass:'✓ コピー完了！',
+        disc:'※ すべての施術および韓方処方は、洪明輝代表院長の対面診察後に体質・状態に合わせて決定されます。効果・反応には個人差があります。',
+        chH3:'公式メッセンジャー ＆ WeChat QR 直接窓口', chSub:'ご来院前にチャットで質問されたい場合は、当院公式アカウントへ直接ご連絡いただけます。',
+        wxHint:'WeChat QRスキャン または ID検索:', wxBtn:'WeChat IDコピー', wxCopied:'コピー完了: yingrenzhai',
+        addr:'ソウル特別市江南区駅三路1ギル20, 2F・3F（UHスイート江南 同建物）'
+      },
+      zh: {
+        title:'萤仁斋韩医院 · UH套房酒店宾客专属礼宾页面',
+        topbar:'与UH套房酒店同栋建筑 2F·3F · 韩国保健福祉部注册国际医疗机构',
+        eyebrow:'UH SUITE GUEST PRIVATE CONCIERGE · 电梯30秒直达',
+        h1:'乘电梯下楼30秒，<br />2F·3F 静谧友好的韩方舒养空间。',
+        sub:'不必纠结不知道韩医院做什么！无需卸妆、穿便装即可轻松体验，清晰透明的精选套餐让您和家人安心下楼。',
+        vTitle:'手上有 UH 套房 50,000 韩元礼券吗？',
+        vBody:'直接带着礼券下楼即可！可清晰透明地用于以下任意套餐——无论是肩颈舒缓、消肿韩方还是15分钟全家伴手礼挑选，均无任何强制推销。',
+        badges:['可选完全无针灸护理','无需卸妆即可体验','穿便服/酒店拖鞋欢迎','长辈陪护 & 2~4人同行欢迎'],
+        ctaPick:'两步挑选适合套餐', ctaVid:'观看高人气实拍视频',
+        viralPill:'🔥 140万+播放爆款探店 (@claudipia) · 点击观看 →',
+        featBadge:'★ 全球爆款实拍 · 140.7万播放',
+        mbPkg:'挑选套餐', mbPass:'获取通行码',
+        capL:'同栋大楼（Eltree Tower）2F·3F', capR:'100% 私密单间 · 洪明辉代表院长亲诊',
+        openNow:'首尔江南当前营业中', opensToday:'今日 10:00 开诊', closedToday:'周日休诊（欢迎提前预约明日时段）', afterHours:'今日诊疗已结束 · 欢迎预约明日时段',
+        mEye:'STEP 1 · 3秒快速匹配套餐', mH2:'不确定选哪项？点击您现在的状态即可。', mSub:'没有晦涩专业术语——选择您的需求与是否接受针灸，马上匹配最合适的护理。',
+        nAsk:'关于轻柔微针的偏好是？', nOk:'可以接受温和微针', nNo:'🌿 偏好完全无针（仅手法 / 仪器 / 草本）',
+        nHint:'以下全部6大套餐均支持“完全无针”方案，预约时勾选即可！',
+        recPre:'为您推荐', recBtn:'查看并选择 ↓',
+        pEye:'STEP 2 · 清爽直观菜单（无隐藏套路）', pH2:'6款 UH 套房宾客专属友好套餐', pSub:'每张卡片明确列出室内3步流程；想看详细介绍或官网医学说明可按需展开“+ 详情”。',
+        chipNoNeedle:'🌿 支持无针方案', chipVoucher:'🎫 适用5万韩元礼券', lblIdeal:'适合人群', lblSteps:'室内3步流程',
+        btnPick:'选择此套餐 →', btnPicked:'✓ 已选择 · 生成通行码', btnMore:'+ 详情与官网说明', btnLess:'− 收起详情',
+        btnOfficial:'在官网 hyunginjae.com 查看完整指南 ↗', btnWatch:'观看实拍短片 ▶',
+        vEye:'STEP 3 · 外国达人真实探店实拍（最高140.7万播放）', vH2:'提前看看诊所里面到底是什么样', vSub:'收录播放量超140万次的 @claudipia 探店实录及英日热门 Reels / YouTube 短片，点击即可本页直接播放。',
+        tabIg:'Instagram 探店实拍 (9)', tabYt:'院长推拿反应 YouTube (3)',
+        btnPlay:'本页直接播放 ▶', btnOpen:'打开原视频 ↗',
+        btnMoreVid:'查看更多达人探店实拍', btnLessVid:'收起更多视频',
+        rH2:'第一次进韩国韩医院？4个贴心快答',
+        rCards:[
+          ['01 · 绝无推销','下去后会被推销高价疗程吗？','绝不会。所有套餐清晰透明，即使只是用套房礼券来做一次50分钟旅途恢复或15分钟配伴手礼，我们同样热情欢迎。'],
+          ['02 · 可选无针','害怕针灸怎么办？','完全不必扎针！挑选任何套餐时选择“无针方案”，洪院长会以温和筋膜舒缓、温敷、草本韩方、HIFU/EMS、Ulfit 或 CoreSculpt 为您调理。'],
+          ['03 · 无需换衣','需要换衣服或卸妆吗？','套餐 01、02、03、05、06 全程无需换衣也不用卸妆！仅套餐 04 面部提升会视需要轻柔清洁下颌部位。'],
+          ['04 · 长辈饮茶','可以帮妈妈/奶奶预约，或只下楼喝茶逛逛吗？','当然可以！很多家庭会在逛街时为妈妈预约套餐 02，或一家2~4口同行。就算不做项目，也随时欢迎下楼免费喝杯热茶、参观咨询！']
+        ],
+        bEye:'STEP 4 · 30秒生成同楼预约通行码', bH2:'快速登记同楼预约时段', bSub:'提交后立即生成专属到店码，并可一键复制发送给微信、WhatsApp 或 LINE 官方客服。',
+        chosenPre:'已选套餐：',
+        lPkg:'选择套餐', lName:'您的姓名（或长辈姓名）', phName:'例：Chen Wei / 妈妈',
+        lRoom:'UH 套房房号（选填）', phRoom:'例：802房（或直接到店）',
+        lTime:'期望日期与时间', phTime:'例：今天下午 4:30 / 明天上午 11:00',
+        lGuests:'到店人数', gOpts:['1人 (私享1对1单间)','2人 (双人/母女错峰)','3~4人 (家庭/好友同行)'],
+        lNeedle:'针灸偏好', nOpts:['完全不用针（仅推拿 / 仪器 / 草本）','可接受温和极细微针','与洪院长面诊后再决定'],
+        lMtype:'常用联系软件', lMval:'微信号 / WhatsApp / LINE', phMval:'例：微信号 / +86 / +65',
+        lVoucher:'我将携带 UH 套房 50,000 韩元礼券到店', lMom:'本次为妈妈 / 父母 / 长辈代约',
+        lNotes:'备注需求（选填）', phNotes:'例：希望女性医护协助、肩颈酸痛、想了解金箔《红云》或伴手礼等',
+        submit:'立即生成电梯到店通行码 →',
+        passH:'UH 套房专属到店通行码已生成', passSub:'乘电梯下至2F·3F前台出示此码，或点击下方微信 / WhatsApp / LINE 联系客服确认即可。',
+        copyPass:'复制预约信息', copiedPass:'✓ 已复制！',
+        disc:'* 所有诊疗项目及韩药处方均须经韩国持证韩医师洪明辉院长面诊评估后制定，个人感受与反应因体质而异。',
+        chH3:'官方微信二维码 & 实时客服直连', chSub:'下楼前想先咨询？欢迎扫描官方微信二维码或直接通过以下认证渠道联系首尔前台。',
+        wxHint:'微信扫码或搜索微信号：', wxBtn:'复制微信号', wxCopied:'已复制: yingrenzhai',
+        addr:'首尔特别市江南区驿三路1街20号, 2F·3F（与UH套房酒店同栋建筑）'
+      }
+    };
+
+    let lang = 'en';
+    let mood = 'fatigue';
+    let noNeedle = false;
+    let selectedPkg = 'gap-time-reset';
+    let videoTab = 'instagram';
+    let showAllVideos = false;
+    const posterSource = (new URLSearchParams(window.location.search).get('src') || 'direct').trim().slice(0, 40);
+    const expandedPkgs = new Set();
+    const playingVideos = new Set();
+    let lastPassText = '';
+
+    function computeKstClock() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+      const wk = (parts.find(p => p.type === 'weekday') || {}).value || 'Mon';
+      const hr = Number((parts.find(p => p.type === 'hour') || {}).value || '10') % 24;
+      const mn = Number((parts.find(p => p.type === 'minute') || {}).value || '0');
+      const mins = hr * 60 + mn;
+      const kst = String(hr).padStart(2, '0') + ':' + String(mn).padStart(2, '0') + ' KST';
+      if (wk === 'Sun') return { code: 'closedToday', open: false, kst };
+      const close = wk === 'Sat' ? 17 * 60 : 19 * 60;
+      if (mins < 600) return { code: 'opensToday', open: false, kst };
+      if (mins < close) return { code: 'openNow', open: true, kst };
+      return { code: 'afterHours', open: false, kst };
+    }
+
+    function updateStatusBadge() {
+      const u = UI[lang];
+      const st = computeKstClock();
+      const pill = document.getElementById('live-pill');
+      pill.classList.toggle('open', st.open);
+      document.getElementById('t-live').textContent = u[st.code] + ' · ' + st.kst;
+    }
+
+    function renderMoods() {
+      const u = UI[lang];
+      document.getElementById('mood-grid').innerHTML = MOODS.map(m => `
+        <button type="button" class="mood-btn ${mood === m.id ? 'active' : ''}" onclick="pickMood('${m.id}')">
+          <div class="mood-head"><span>${m.emoji}</span><span>${m.label[lang]}</span></div>
+          <div class="mood-hint">${m.hint[lang]}</div>
+        </button>
+      `).join('');
+
+      const activeMood = MOODS.find(m => m.id === mood) || MOODS[0];
+      const recId = (noNeedle && mood === 'body') ? 'no-needle-body' : activeMood.rec;
+      const recPkg = PACKAGES.find(p => p.id === recId) || PACKAGES[0];
+      document.getElementById('t-rec-title').textContent = recPkg.num + '. ' + recPkg.title[lang];
+      document.getElementById('t-rec-meta').textContent = '⏱ ' + recPkg.duration[lang] + ' · ' + u.chipVoucher;
+      const recBtn = document.getElementById('t-rec-btn');
+      recBtn.href = '#pkg-' + recPkg.id;
+      recBtn.onclick = () => { selectedPkg = recPkg.id; syncPkgSelect(); renderPackages(); };
+    }
+
+    function renderPackages() {
+      const u = UI[lang];
+      document.getElementById('pkg-grid').innerHTML = PACKAGES.map(p => {
+        const sel = selectedPkg === p.id;
+        const exp = expandedPkgs.has(p.id);
+        const siteUrl = OFFICIAL_ROOT[lang] + p.path;
+        return `
+          <article class="p-card ${sel ? 'selected' : ''}" id="pkg-${p.id}">
+            <div>
+              <div class="p-img-wrap">
+                <img src="${p.img}" alt="${p.title[lang]}" />
+                <span class="p-badge">${p.num} · ${p.badge[lang]}</span>
+                <span class="p-time">⏱ ${p.duration[lang]}</span>
+              </div>
+              <div class="p-body">
+                <h3>${p.title[lang]}</h3>
+                <p class="p-hook">${p.hook[lang]}</p>
+                <div class="p-chips">
+                  <span class="p-chip-green">${u.chipNoNeedle}</span>
+                  <span class="p-chip-gold">${u.chipVoucher}</span>
+                </div>
+                <div class="p-ideal"><strong>${u.lblIdeal}:</strong> <span style="color:var(--muted);">${p.ideal[lang]}</span></div>
+                <div class="p-steps-box">
+                  <div class="p-steps-lbl">${u.lblSteps}</div>
+                  <ol class="p-steps">
+                    ${p.steps[lang].map((s, i) => `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('')}
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div class="p-foot">
+              <div class="p-actions">
+                <button type="button" class="btn ${sel ? 'btn-gold' : 'btn-forest'} btn-pick" onclick="choosePackage('${p.id}')">${sel ? u.btnPicked : u.btnPick}</button>
+                <button type="button" class="btn btn-outline btn-more" onclick="togglePkg('${p.id}')">${exp ? u.btnLess : u.btnMore}</button>
+              </div>
+              <div class="p-drawer ${exp ? 'open' : ''}">
+                <p>${p.prose[lang]}</p>
+                <div class="p-note">${p.note[lang]}</div>
+                <div class="p-links">
+                  <a href="${siteUrl}" target="_blank" rel="noopener noreferrer">${u.btnOfficial}</a>
+                  <button type="button" onclick="watchClip('${p.vid}')">${u.btnWatch}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderVideos() {
+      const u = UI[lang];
+      const list = VIDEOS.filter(v => v.platform === videoTab);
+      const feat = list.find(v => v.featured);
+      const rest = list.filter(v => !v.featured);
+
+      const featEl = document.getElementById('featured-vid');
+      if (feat) {
+        const fp = playingVideos.has(feat.id);
+        featEl.innerHTML = `
+          <div class="featured-vid">
+            <div class="featured-left">
+              <div>
+                <span style="display:inline-block;padding:4px 10px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;">${u.featBadge}</span>
+                <div class="v-creator" style="margin-top:12px;">${feat.creator}</div>
+                <h3 style="color:#fff;font-size:26px;line-height:1.25;margin-bottom:8px;">${feat.title[lang]}</h3>
+                <p style="font-size:13px;color:rgba(234,226,214,.88);">${feat.sum[lang]}</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${fp ? '' : `<button type="button" class="btn btn-gold" onclick="playVid('${feat.id}')">${u.btnPlay}</button>`}
+                <a href="${feat.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${u.btnOpen}</a>
+              </div>
+            </div>
+            <div class="featured-right">
+              ${fp ? `<div class="v-frame" style="max-width:340px;margin:0 auto;"><iframe src="${feat.embed}" title="${feat.title[lang]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : `
+                <div style="text-align:center;padding:24px;">
+                  <span style="display:inline-block;padding:4px 12px;background:var(--sand);color:var(--forest);font-size:12px;font-weight:600;margin-bottom:12px;">🔥 ${feat.views[lang]} · ${feat.lang}</span>
+                  <p style="font-family:'Cormorant Garamond','Noto Serif KR',serif;font-size:24px;margin-bottom:14px;">${feat.title[lang]}</p>
+                  <button type="button" class="btn btn-primary" onclick="playVid('${feat.id}')">${u.btnPlay}</button>
+                </div>
+              `}
+            </div>
+          </div>`;
+      } else {
+        featEl.innerHTML = '';
+      }
+
+      const displayed = showAllVideos ? rest : rest.slice(0, 3);
+      const hiddenCount = Math.max(0, rest.length - 3);
+
+      document.getElementById('vid-grid').innerHTML = displayed.map(v => {
+        const play = playingVideos.has(v.id);
+        return `
+          <div class="v-card">
+            <div>
+              <div class="v-top">
+                <span class="v-views">🔥 ${v.views[lang]}</span>
+                <span style="color:var(--muted);font-weight:500;">${v.lang}</span>
+              </div>
+              ${play ? `
+                <div class="v-frame"><iframe src="${v.embed}" title="${v.title[lang]}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+              ` : `
+                <div class="v-body">
+                  <div class="v-creator">${v.creator}</div>
+                  <h3>${v.title[lang]}</h3>
+                  <p>${v.sum[lang]}</p>
+                </div>
+              `}
+            </div>
+            <div class="v-foot">
+              ${play ? '' : `<button type="button" class="btn btn-forest" style="flex:1;" onclick="playVid('${v.id}')">${u.btnPlay}</button>`}
+              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="${play ? 'flex:1;' : ''}">${u.btnOpen}</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const wrapEl = document.getElementById('vid-toggle-wrap');
+      if (wrapEl) {
+        if (hiddenCount > 0) {
+          wrapEl.innerHTML = `<button type="button" class="btn btn-outline" style="padding:11px 22px;" onclick="toggleMoreVideos()">${showAllVideos ? `${u.btnLessVid} ▲` : `${u.btnMoreVid} (+${hiddenCount}) ▼`}</button>`;
+        } else {
+          wrapEl.innerHTML = '';
+        }
+      }
+    }
+
+    function toggleMoreVideos() {
+      showAllVideos = !showAllVideos;
+      renderVideos();
+    }
+
+    function syncPkgSelect() {
+      const u = UI[lang];
+      const sel = document.getElementById('f-pkg');
+      sel.innerHTML = PACKAGES.map(p => `<option value="${p.id}">${p.num}. ${p.title[lang]} (${p.duration[lang]})</option>`).join('');
+      sel.value = selectedPkg;
+      const cur = PACKAGES.find(p => p.id === selectedPkg) || PACKAGES[0];
+      document.getElementById('chosen-bar').textContent = u.chosenPre + cur.num + '. ' + cur.title[lang] + ' (' + cur.duration[lang] + ')';
+    }
+
+    function pickMood(id) {
+      mood = id;
+      const m = MOODS.find(x => x.id === id);
+      if (m) selectedPkg = m.rec;
+      renderMoods();
+      renderPackages();
+      syncPkgSelect();
+    }
+
+    function setNeedlePref(val) {
+      noNeedle = val;
+      document.getElementById('n-ok').classList.toggle('active', !val);
+      document.getElementById('n-no').classList.toggle('active', val);
+      document.getElementById('t-n-hint').style.display = val ? 'block' : 'none';
+      document.getElementById('f-needle').selectedIndex = val ? 0 : 1;
+      renderMoods();
+    }
+
+    function choosePackage(id) {
+      selectedPkg = id;
+      if (id === 'mom-senior-comfort') document.getElementById('f-mom').checked = true;
+      if (id === 'no-needle-body' || noNeedle) document.getElementById('f-needle').selectedIndex = 0;
+      renderPackages();
+      syncPkgSelect();
+      document.getElementById('reserve').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function onPkgSelectChange() {
+      selectedPkg = document.getElementById('f-pkg').value;
+      renderPackages();
+      syncPkgSelect();
+    }
+
+    function togglePkg(id) {
+      if (expandedPkgs.has(id)) expandedPkgs.delete(id);
+      else expandedPkgs.add(id);
+      renderPackages();
+    }
+
+    function setVideoTab(tab) {
+      videoTab = tab;
+      showAllVideos = false;
+      document.getElementById('vt-ig').classList.toggle('active', tab === 'instagram');
+      document.getElementById('vt-yt').classList.toggle('active', tab === 'youtube');
+      renderVideos();
+    }
+
+    function playVid(id) {
+      playingVideos.add(id);
+      renderVideos();
+    }
+
+    function watchClip(vidId) {
+      const v = VIDEOS.find(x => x.id === vidId);
+      if (!v) return;
+      const nonFeat = VIDEOS.filter(x => x.platform === v.platform && !x.featured);
+      const idx = nonFeat.findIndex(x => x.id === v.id);
+      videoTab = v.platform;
+      showAllVideos = idx >= 3;
+      playingVideos.add(v.id);
+      document.getElementById('vt-ig').classList.toggle('active', v.platform === 'instagram');
+      document.getElementById('vt-yt').classList.toggle('active', v.platform === 'youtube');
+      renderVideos();
+      document.getElementById('videos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function submitStayForm(e) {
+      e.preventDefault();
+      const cur = PACKAGES.find(p => p.id === selectedPkg) || PACKAGES[0];
+      const name = document.getElementById('f-name').value.trim();
+      const room = document.getElementById('f-room').value.trim();
+      const time = document.getElementById('f-time').value.trim();
+      const guests = document.getElementById('f-guests').value;
+      const needle = document.getElementById('f-needle').value;
+      const mtype = document.getElementById('f-mtype').value;
+      const mval = document.getElementById('f-mval').value.trim();
+      const voucher = document.getElementById('f-voucher').checked;
+      const mom = document.getElementById('f-mom').checked;
+      const notes = document.getElementById('f-notes').value.trim();
+
+      const qrTag = posterSource !== 'direct' ? ` (QR: ${posterSource})` : '';
+      let code = 'UH-' + Date.now().toString().slice(-6);
+      let msg = `[UH Suite Elevator Pass: ${code}]${qrTag}\nPackage: ${cur.title[lang]}\nGuest: ${name}${room ? ' (Room ' + room + ')' : ''}\nParty & Time: ${guests} | ${time}\nNeedle Pref: ${needle}\n₩50,000 Voucher: ${voucher ? 'YES' : 'No'} | For Mom/Senior: ${mom ? 'YES' : 'No'}\nContact (${mtype}): ${mval || 'Walk-in'}${notes ? '\nNotes: ' + notes : ''}`;
+
+      if (STAY_API_URL) {
+        try {
+          const res = await fetch(STAY_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              locale: lang, packageId: cur.id, packageTitle: cur.title[lang],
+              guestName: name, roomNumber: room, guestCount: guests, preferredTime: time,
+              needlePreference: needle, hasVoucher50k: voucher, bookingForMom: mom,
+              messengerType: mtype, messengerContact: mval, notes, posterSource
+            })
+          });
+          const data = await res.json();
+          if (data?.ok) { code = data.bookingCode; msg = data.conciergeMessage; }
+        } catch {}
+      }
+
+      lastPassText = msg;
+      document.getElementById('pass-code').textContent = code;
+      document.getElementById('pass-pre').textContent = msg;
+      document.getElementById('pass-card').classList.add('show');
+    }
+
+    async function copyPassText() {
+      const u = UI[lang];
+      try {
+        await navigator.clipboard.writeText(lastPassText);
+        document.getElementById('t-copy-pass').textContent = u.copiedPass;
+        setTimeout(() => { document.getElementById('t-copy-pass').textContent = UI[lang].copyPass; }, 2200);
+      } catch {}
+    }
+
+    async function copyWechat() {
+      const u = UI[lang];
+      try {
+        await navigator.clipboard.writeText('yingrenzhai');
+        document.getElementById('t-wx-btn').textContent = u.wxCopied;
+        setTimeout(() => { document.getElementById('t-wx-btn').textContent = UI[lang].wxBtn; }, 2200);
+      } catch {}
+    }
+
+    function setLang(next) {
+      lang = next;
+      const u = UI[next];
+      document.documentElement.lang = next === 'zh' ? 'zh-CN' : next;
+      document.title = u.title;
+      ['en','ja','zh'].forEach(k => document.getElementById('sw-' + k).classList.toggle('active', k === next));
+
+      updateStatusBadge();
+      document.getElementById('t-topbar').textContent = u.topbar;
+      document.getElementById('t-eyebrow').textContent = u.eyebrow;
+      document.getElementById('t-h1').innerHTML = u.h1;
+      document.getElementById('t-sub').textContent = u.sub;
+      document.getElementById('t-v-title').textContent = u.vTitle;
+      document.getElementById('t-v-body').textContent = u.vBody;
+      document.getElementById('t-badges').innerHTML = u.badges.map((b, i) => `<span class="badge ${i===0 ? 'hi' : ''}">${b}</span>`).join('');
+      document.getElementById('t-cta-pick').textContent = u.ctaPick;
+      document.getElementById('t-cta-vid').textContent = u.ctaVid;
+      document.getElementById('t-viral-pill').textContent = u.viralPill;
+      document.getElementById('t-mb-pkg').textContent = u.mbPkg;
+      document.getElementById('t-mb-pass').textContent = u.mbPass;
+      document.getElementById('t-cap-l').textContent = u.capL;
+      document.getElementById('t-cap-r').textContent = u.capR;
+
+      document.getElementById('t-m-eye').textContent = u.mEye;
+      document.getElementById('t-m-h2').textContent = u.mH2;
+      document.getElementById('t-m-sub').textContent = u.mSub;
+      document.getElementById('t-n-ask').textContent = u.nAsk;
+      document.getElementById('n-ok').textContent = u.nOk;
+      document.getElementById('n-no').textContent = u.nNo;
+      document.getElementById('t-n-hint').textContent = u.nHint;
+      document.getElementById('t-rec-pre').textContent = u.recPre;
+      document.getElementById('t-rec-btn').textContent = u.recBtn;
+
+      document.getElementById('t-p-eye').textContent = u.pEye;
+      document.getElementById('t-p-h2').textContent = u.pH2;
+      document.getElementById('t-p-sub').textContent = u.pSub;
+
+      document.getElementById('t-v-eye').textContent = u.vEye;
+      document.getElementById('t-v-h2').textContent = u.vH2;
+      document.getElementById('t-v-sub').textContent = u.vSub;
+      document.getElementById('vt-ig').textContent = u.tabIg;
+      document.getElementById('vt-yt').textContent = u.tabYt;
+
+      document.getElementById('t-r-h2').textContent = u.rH2;
+      document.getElementById('reassure-grid').innerHTML = u.rCards.map(([num, h, p]) =>
+        `<div class="r-card"><div class="r-num">${num}</div><h3>${h}</h3><p>${p}</p></div>`
+      ).join('');
+
+      document.getElementById('t-b-eye').textContent = u.bEye;
+      document.getElementById('t-b-h2').textContent = u.bH2;
+      document.getElementById('t-b-sub').textContent = u.bSub;
+      document.getElementById('tl-pkg').textContent = u.lPkg;
+      document.getElementById('tl-name').textContent = u.lName;
+      document.getElementById('f-name').placeholder = u.phName;
+      document.getElementById('tl-room').textContent = u.lRoom;
+      document.getElementById('f-room').placeholder = u.phRoom;
+      document.getElementById('tl-time').textContent = u.lTime;
+      document.getElementById('f-time').placeholder = u.phTime;
+      document.getElementById('tl-guests').textContent = u.lGuests;
+      document.getElementById('f-guests').innerHTML = u.gOpts.map(g => `<option value="${g}">${g}</option>`).join('');
+      document.getElementById('tl-needle').textContent = u.lNeedle;
+      document.getElementById('f-needle').innerHTML = u.nOpts.map(n => `<option value="${n}">${n}</option>`).join('');
+      document.getElementById('tl-mtype').textContent = u.lMtype;
+      document.getElementById('tl-mval').textContent = u.lMval;
+      document.getElementById('f-mval').placeholder = u.phMval;
+      document.getElementById('tl-voucher').textContent = u.lVoucher;
+      document.getElementById('tl-mom').textContent = u.lMom;
+      document.getElementById('tl-notes').textContent = u.lNotes;
+      document.getElementById('f-notes').placeholder = u.phNotes;
+      document.getElementById('t-submit').textContent = u.submit;
+      document.getElementById('t-pass-h').textContent = u.passH;
+      document.getElementById('t-pass-sub').textContent = u.passSub;
+      document.getElementById('t-copy-pass').textContent = u.copyPass;
+      document.getElementById('t-disc').textContent = u.disc;
+
+      document.getElementById('t-ch-h3').textContent = u.chH3;
+      document.getElementById('t-ch-sub').textContent = u.chSub;
+      document.getElementById('t-wx-hint').textContent = u.wxHint;
+      document.getElementById('t-wx-btn').textContent = u.wxBtn;
+      document.getElementById('t-addr').textContent = u.addr;
+      document.getElementById('t-foot-addr').textContent = u.addr;
+      document.getElementById('t-site-link').href = OFFICIAL_ROOT[next] + '/';
+
+      if (next === 'zh') document.getElementById('f-mtype').value = 'WeChat';
+      else if (next === 'ja') document.getElementById('f-mtype').value = 'LINE';
+      else document.getElementById('f-mtype').value = 'WhatsApp';
+
+      renderMoods();
+      renderPackages();
+      renderVideos();
+      syncPkgSelect();
+    }
+
+    const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    setLang((qLang === 'ja' || qLang === 'zh' || qLang === 'en') ? qLang : 'en');
+  </script>
+</body>
+</html>
